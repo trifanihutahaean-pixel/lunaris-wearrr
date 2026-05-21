@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Celestia Dress | Lunaris Wear</title>
+
+  <!-- FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#f5f0ea;
+      color:#2f221d;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    nav{
+      width:100%;
+
+      position:fixed;
+      top:0;
+      left:0;
+
+      z-index:999;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      padding:28px 80px;
+
+      background:rgba(245,240,234,0.88);
+      backdrop-filter:blur(10px);
+    }
+
+    .logo{
+      font-size:38px;
+      font-family:'Cormorant Garamond',serif;
+      font-weight:700;
+    }
+
+    .menu{
+      display:flex;
+      gap:40px;
+
+      list-style:none;
+    }
+
+    .menu a{
+      color:#5b463d;
+      transition:0.3s;
+    }
+
+    .menu a:hover{
+      color:#2f221d;
+    }
+
+    /* ================= DETAIL ================= */
+
+    .detail{
+      width:100%;
+      min-height:100vh;
+
+      padding:160px 80px 100px;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      gap:60px;
+    }
+
+    .detail-image{
+      width:50%;
+    }
+
+    .detail-image img{
+      width:100%;
+      height:750px;
+
+      object-fit:cover;
+
+      border-radius:10px;
+    }
+
+    .detail-content{
+      width:50%;
+    }
+
+    .badge{
+      display:inline-block;
+
+      padding:8px 18px;
+
+      background:#3b2a24;
+      color:white;
+
+      font-size:12px;
+      letter-spacing:1px;
+
+      margin-bottom:25px;
+    }
+
+    .detail-content h1{
+      font-size:72px;
+      line-height:1;
+
+      margin-bottom:20px;
+
+      font-family:'Cormorant Garamond',serif;
+    }
+
+    .price{
+      font-size:30px;
+      font-weight:600;
+
+      margin-bottom:30px;
+    }
+
+    .desc{
+      color:#5b463d;
+      line-height:2;
+
+      margin-bottom:35px;
+    }
+
+    .info{
+      margin-bottom:35px;
+    }
+
+    .info h3{
+      margin-bottom:10px;
+
+      font-size:18px;
+    }
+
+    .info p{
+      color:#6f5b52;
+      line-height:1.8;
+    }
+
+    .buttons{
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+    }
+
+    .btn-dark{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+
+      min-width:170px;
+      height:58px;
+
+      padding:0 34px;
+
+      background:#3b2a24;
+      color:white;
+
+      transition:0.3s;
+    }
+
+    .btn-dark:hover{
+      background:#241915;
+    }
+
+    .btn-light{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+
+      min-width:170px;
+      height:58px;
+
+      padding:0 34px;
+
+      border:1px solid #3b2a24;
+
+      color:#3b2a24;
+
+      transition:0.3s;
+    }
+
+    .btn-light:hover{
+      background:#3b2a24;
+      color:white;
+    }
+
+    /* ================= RECOMMEND ================= */
+
+    .recommend{
+      padding:0 80px 120px;
+    }
+
+    .recommend h2{
+      font-size:58px;
+      margin-bottom:40px;
+
+      text-align:center;
+
+      font-family:'Cormorant Garamond',serif;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+
+      gap:30px;
+    }
+
+    .card{
+	  text-decoration:none;
+	  color:inherit;
+
+	  background:white;
+
+	  overflow:hidden;
+
+	  transition:0.4s;
+	}
+
+    .card:hover{
+      transform:translateY(-8px);
+    }
+
+	.card img{
+	  width:100%;
+	  height:320px;
+
+	  object-fit:contain;
+	}
+
+    .card-content{
+      padding:22px;
+    }
+
+    .card-content h3{
+      font-size:30px;
+      margin-bottom:10px;
+
+      font-family:'Cormorant Garamond',serif;
+    }
+
+    .card-content p{
+      color:#6f5b52;
+      line-height:1.8;
+      font-size:14px;
+
+      margin-bottom:12px;
+    }
+
+    .card-price{
+      font-weight:600;
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer{
+      background:#2f221d;
+      color:white;
+
+      padding:60px 80px;
+
+      text-align:center;
+    }
+
+    footer h2{
+      font-size:42px;
+      margin-bottom:10px;
+
+      font-family:'Cormorant Garamond',serif;
+    }
+
+    footer p{
+      color:#d5c6bb;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:1100px){
+
+      .detail{
+        flex-direction:column;
+      }
+
+      .detail-image,
+      .detail-content{
+        width:100%;
+      }
+
+      .grid{
+        grid-template-columns:1fr 1fr;
+      }
+
+    }
+
+    @media(max-width:700px){
+
+      nav{
+        padding:24px;
+      }
+
+      .menu{
+        display:none;
+      }
+
+      .detail{
+        padding:140px 25px 80px;
+      }
+
+      .detail-content h1{
+        font-size:54px;
+      }
+
+      .detail-image img{
+        height:500px;
+      }
+
+      .recommend{
+        padding:0 25px 80px;
+      }
+
+      .recommend h2{
+        font-size:42px;
+      }
+
+      .grid{
+        grid-template-columns:1fr;
+      }
+
+      footer{
+        padding:50px 25px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+
+  <nav>
+
+    <div class="logo">
+      Lunaris Wear
+    </div>
+
+    <ul class="menu">
+
+      <li><a href="index.html">Home</a></li>
+      <li><a href="collection.html">Collection</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+
+    </ul>
+
+  </nav>
+
+  <!-- ================= DETAIL ================= -->
+
+  <section class="detail">
+
+    <!-- IMAGE -->
+
+    <div class="detail-image">
+
+      <img src="Foto-1.jpeg">
+
+    </div>
+
+    <!-- CONTENT -->
+
+    <div class="detail-content">
+
+      <div class="badge">
+        BEST SELLER
+      </div>
+
+      <h1>
+        Celestia Dress
+      </h1>
+
+      <div class="price">
+        Rp 329.000
+      </div>
+
+      <p class="desc">
+        Celestia Dress menghadirkan desain feminin modern dengan sentuhan luxury minimalist aesthetic.
+        Dibuat menggunakan material premium yang lembut dan nyaman dipakai untuk acara formal,
+        dinner, gathering, maupun daily elegant styling.
+      </p>
+
+      <div class="info">
+
+        <h3>Available Size</h3>
+
+        <p>
+          S • M • L • XL
+        </p>
+
+      </div>
+
+      <div class="info">
+
+        <h3>Material</h3>
+
+        <p>
+          Premium Satin Blend
+        </p>
+
+      </div>
+
+      <div class="info">
+
+        <h3>Available Color</h3>
+
+        <p>
+          Mocha Brown • Ivory • Black
+        </p>
+
+      </div>
+
+      <div class="info">
+
+        <h3>Care Instruction</h3>
+
+        <p>
+          Hand wash recommended <br>
+          Do not bleach <br>
+          Iron low temperature
+        </p>
+
+      </div>
+
+      <!-- BUTTON -->
+
+      <div class="buttons">
+
+        <a href="https://shopee.co.id/"
+           target="_blank"
+           class="btn-dark">
+
+          BUY ON SHOPEE
+
+        </a>
+
+        <a href="collection.html"
+           class="btn-light">
+
+          BACK TO COLLECTION
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ================= RECOMMEND ================= -->
+
+  <section class="recommend">
+
+    <h2>
+      You May Also Like
+    </h2>
+
+    <div class="grid">
+
+      <!-- CARD 1 -->
+
+      <a href="detail2.html" class="card">
+
+		<img src="Foto-2.jpeg">
+
+        <div class="card-content">
+
+          <h3>Ivory Muse</h3>
+
+          <p>
+            Elegant minimalist silhouette for timeless fashion styling.
+          </p>
+
+          <div class="card-price">
+            Rp 289.000
+          </div>
+
+        </div>
+
+      </a>
+
+      <!-- CARD 2 -->
+
+      <a href="detail3.html" class="card">
+
+        <img src="Foto-3.jpeg">
+
+        <div class="card-content">
+
+          <h3>Mocha Aura</h3>
+
+          <p>
+            Luxury brown aesthetic inspired by modern elegance.
+          </p>
+
+          <div class="card-price">
+            Rp 359.000
+          </div>
+
+        </div>
+
+      </a>
+
+      <!-- CARD 3 -->
+
+      <a href="detail4.html" class="card">
+
+        <img src="Foto-4.jpeg">
+
+        <div class="card-content">
+
+          <h3>Lunaris Signature</h3>
+
+          <p>
+            Sophisticated essentials designed for confident women.
+          </p>
+
+          <div class="card-price">
+            Rp 399.000
+          </div>
+
+        </div>
+
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer>
+
+    <h2>
+      Lunaris Wear
+    </h2>
+
+    <p>
+      Modern luxury fashion for elegant women.
+    </p>
+
+  </footer>
+
+</body>
+</html>

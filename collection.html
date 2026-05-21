@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Lunaris Collection</title>
+
+  <!-- FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+  
+	  html{
+	  scroll-behavior:smooth;
+	}
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#f5f0ea;
+      color:#2f221d;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    nav{
+      width:100%;
+      padding:28px 80px;
+
+      position:fixed;
+      top:0;
+      left:0;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      background:rgba(245,240,234,0.88);
+      backdrop-filter:blur(10px);
+
+      z-index:999;
+    }
+
+    .logo{
+      font-size:38px;
+      font-family:'Cormorant Garamond',serif;
+      font-weight:700;
+    }
+
+    .menu{
+      display:flex;
+      gap:40px;
+
+      list-style:none;
+    }
+
+    .menu a{
+      color:#5b463d;
+      transition:0.3s;
+    }
+
+    .menu a:hover{
+      color:#2f221d;
+    }
+
+    /* ================= HERO ================= */
+
+    .top{
+      width:100%;
+      padding:180px 80px 100px;
+
+      background:#d8cfc4;
+
+      text-align:center;
+    }
+
+    .top h1{
+      font-size:90px;
+      line-height:1;
+
+      margin-bottom:20px;
+
+      font-family:'Cormorant Garamond',serif;
+    }
+
+    .top p{
+      color:#5b463d;
+      font-size:16px;
+      line-height:1.8;
+    }
+
+    /* ================= FILTER ================= */
+
+    .filter{
+      padding:40px 80px;
+
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .filter a{
+      padding:12px 28px;
+
+      border:1px solid #3b2a24;
+      background:transparent;
+
+      color:#3b2a24;
+
+      cursor:pointer;
+
+      transition:0.3s;
+    }
+
+    .filter a:hover{
+      background:#3b2a24;
+      color:white;
+    }
+
+    /* ================= PRODUCT ================= */
+
+	.products{
+	  padding:20px 80px 120px;
+
+	  display:grid;
+
+	  grid-template-columns:repeat(4,1fr);
+
+	  gap:28px;
+	}
+
+	.card{
+	  background:white;
+	  overflow:hidden;
+	  transition:0.4s;
+
+	  scroll-margin-top:120px;
+	}
+
+    .card:hover{
+      transform:translateY(-10px);
+    }
+
+	.card img{
+	  width:100%;
+	  height:320px;
+
+	  object-fit:cover;
+	}
+
+    .card-content{
+      padding:28px;
+    }
+
+    .badge{
+      display:inline-block;
+
+      padding:6px 14px;
+
+      background:#3b2a24;
+      color:white;
+
+      font-size:12px;
+      letter-spacing:1px;
+
+      margin-bottom:18px;
+    }
+
+    .card-content h3{
+      font-size:34px;
+      margin-bottom:12px;
+
+      font-family:'Cormorant Garamond',serif;
+    }
+
+    .desc{
+      color:#6f5b52;
+      line-height:1.8;
+      font-size:14px;
+
+      margin-bottom:18px;
+    }
+
+    .info{
+      margin-bottom:18px;
+      font-size:14px;
+      color:#4f3d36;
+      line-height:2;
+    }
+
+    .price{
+      font-size:20px;
+      font-weight:600;
+
+      margin-bottom:22px;
+    }
+
+    .detail-btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+
+      width:100%;
+      height:52px;
+
+      background:#3b2a24;
+      color:white;
+
+      transition:0.3s;
+    }
+
+    .detail-btn:hover{
+      background:#241915;
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer{
+      background:#2f221d;
+      color:white;
+
+      padding:60px 80px;
+      text-align:center;
+    }
+
+    footer h2{
+      font-size:42px;
+      margin-bottom:10px;
+
+      font-family:'Cormorant Garamond',serif;
+    }
+
+    footer p{
+      color:#d5c6bb;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:1100px){
+
+      .products{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+    }
+
+    @media(max-width:700px){
+
+      nav{
+        padding:24px;
+      }
+
+      .menu{
+        display:none;
+      }
+
+      .top{
+        padding:160px 25px 80px;
+      }
+
+      .top h1{
+        font-size:58px;
+      }
+
+      .filter{
+        padding:30px 25px;
+      }
+
+      .products{
+        padding:20px 25px 90px;
+
+        grid-template-columns:1fr;
+      }
+
+      footer{
+        padding:50px 25px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+
+  <nav>
+
+    <div class="logo">
+      Lunaris Wear
+    </div>
+
+    <ul class="menu">
+
+      <li><a href="index.html">All Collection</a></li>
+      <li><a href="#">New Arrival</a></li>
+      <li><a href="#">Best Seller</a></li>
+      <li><a href="#">Signature</a></li>
+
+    </ul>
+
+  </nav>
+
+  <!-- ================= HERO ================= -->
+
+  <section class="top">
+
+    <h1>
+      Lunaris Collection
+    </h1>
+
+    <p>
+      Elegant pieces crafted for timeless beauty and modern femininity.
+    </p>
+
+  </section>
+
+  <!-- ================= FILTER ================= -->
+
+	<section class="filter">
+
+	  <a href="#best">Best Collection</a>
+
+	  <a href="#new">
+		New Arrival
+	  </a>
+
+	  <a href="#signature">
+		Signature
+	  </a>
+
+	  <a href="#limited">
+		Limited
+	  </a>
+
+	</section>
+
+  <!-- ================= PRODUCTS ================= -->
+
+  <section class="products">
+
+    <!-- CARD 1 -->
+
+	<div class="card" id="best">
+
+	  <img src="Foto-1.jpeg">
+
+	  <div class="card-content">
+
+		<div class="badge">
+		  BEST SELLER
+		</div>
+
+        <h3>Celestia Dress</h3>
+
+        <p class="desc">
+          Elegant silhouette with soft feminine details designed for timeless styling.
+        </p>
+
+        <div class="info">
+          Size : S • M • L <br>
+          Material : Premium Satin Blend <br>
+          Color : Mocha Brown
+        </div>
+
+        <div class="price">
+          Rp 329.000
+        </div>
+
+        <a href="detail1.html" class="detail-btn">
+          VIEW DETAIL
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- CARD 2 -->
+
+    <div class="card" id="new">
+
+      <img src="Foto-2.jpeg">
+
+      <div class="card-content">
+
+        <div class="badge">
+          NEW ARRIVAL
+        </div>
+
+        <h3>Ivory Muse</h3>
+
+        <p class="desc">
+          Minimalist luxury dress with elegant structure and clean aesthetic.
+        </p>
+
+        <div class="info">
+          Size : S • M • L <br>
+          Material : Soft Jacquard <br>
+          Color : Ivory White
+        </div>
+
+        <div class="price">
+          Rp 289.000
+        </div>
+
+        <a href="detail2.html" class="detail-btn">
+          VIEW DETAIL
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- CARD 3 -->
+
+    <div class="card" id="signature">
+
+      <img src="Foto-3.jpeg">
+
+      <div class="card-content">
+
+        <div class="badge">
+          SIGNATURE
+        </div>
+
+        <h3>Mocha Aura</h3>
+
+        <p class="desc">
+          Luxury brown aesthetic inspired by modern elegant fashion trend.
+        </p>
+
+        <div class="info">
+          Size : S • M • L <br>
+          Material : Satin Premium <br>
+          Color : Chocolate Brown
+        </div>
+
+        <div class="price">
+          Rp 359.000
+        </div>
+
+        <a href="detail3.html" class="detail-btn">
+          VIEW DETAIL
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- CARD 4 -->
+
+    <div class="card" id="limited">
+
+      <img src="Foto-4.jpeg">
+
+      <div class="card-content">
+
+        <div class="badge">
+          LIMITED
+        </div>
+
+        <h3>Lunaris Signature</h3>
+
+        <p class="desc">
+          Sophisticated essentials designed for modern confident women.
+        </p>
+
+        <div class="info">
+          Size : S • M • L <br>
+          Material : Cotton Silk <br>
+          Color : Soft Beige
+        </div>
+
+        <div class="price">
+          Rp 399.000
+        </div>
+
+        <a href="detail4.html" class="detail-btn">
+          VIEW DETAIL
+        </a>
+
+      </div>
+
+    </div>
+
+	<!-- CARD 5 -->
+	
+    <div class="card">
+
+  <img src="Foto-5.jpeg">
+
+  <div class="card-content">
+
+    <h3>Vanilla Étoile</h3>
+
+    <p class="desc">
+      Soft feminine dress with graceful ribbon detail and timeless elegance.
+    </p>
+
+    <div class="info">
+      Size : S • M • L <br>
+      Material : Premium Satin <br>
+      Color : Vanilla Cream
+    </div>
+
+    <div class="price">
+      Rp 339.000
+    </div>
+
+    <a href="#" class="detail-btn">
+      VIEW DETAIL
+    </a>
+
+  </div>
+
+</div>
+
+	<!-- CARD 6 -->
+	
+	<div class="card">
+
+  <img src="Foto-6.jpeg">
+
+  <div class="card-content">
+
+    <h3>Ivory Whisper</h3>
+
+    <p class="desc">
+      Vintage-inspired lace dress designed for soft luxury aesthetics.
+    </p>
+
+    <div class="info">
+      Size : S • M • L <br>
+      Material : Cotton Lace <br>
+      Color : Soft Ivory
+    </div>
+
+    <div class="price">
+      Rp 359.000
+    </div>
+
+    <a href="#" class="detail-btn">
+      VIEW DETAIL
+    </a>
+
+  </div>
+
+</div>
+
+	<!-- CARD 7 -->
+	<div class="card">
+
+  <img src="Foto-7.jpeg">
+
+  <div class="card-content">
+
+    <h3>Midnight Belle</h3>
+
+    <p class="desc">
+      Elegant navy silhouette perfect for classy everyday styling.
+    </p>
+
+    <div class="info">
+      Size : S • M • L <br>
+      Material : Soft Linen Blend <br>
+      Color : Midnight Navy
+    </div>
+
+    <div class="price">
+      Rp 319.000
+    </div>
+
+    <a href="#" class="detail-btn">
+      VIEW DETAIL
+    </a>
+
+  </div>
+
+</div>
+
+	<!-- CARD 8 -->
+	
+	<div class="card">
+
+  <img src="Foto-8.1.jpeg">
+
+  <div class="card-content">
+
+    <h3>Sage Bloom</h3>
+
+    <p class="desc">
+      Floral luxury dress with fresh feminine charm and soft elegance.
+    </p>
+
+    <div class="info">
+      Size : S • M • L <br>
+      Material : Premium Chiffon <br>
+      Color : Sage Green, Blue Green, Baby Pink
+    </div>
+
+    <div class="price">
+      Rp 379.000
+    </div>
+
+    <a href="#" class="detail-btn">
+      VIEW DETAIL
+    </a>
+
+  </div>
+
+</div>
+
+	<!-- CARD 9 -->
+	
+	<div class="card">
+
+  <img src="Foto-9.1.jpeg">
+
+  <div class="card-content">
+
+    <h3>Polaris Muse</h3>
+
+    <p class="desc">
+      Chic polkadot dress with minimalist Parisian-inspired aesthetic.
+    </p>
+
+    <div class="info">
+      Size : S • M • L <br>
+      Material : Cotton Satin <br>
+      Color : Pearl White, Black
+    </div>
+
+    <div class="price">
+      Rp 299.000
+    </div>
+
+    <a href="#" class="detail-btn">
+      VIEW DETAIL
+    </a>
+
+  </div>
+
+</div>
+
+	<!-- CARD 10 -->
+	
+	<div class="card">
+
+  <img src="Foto-10.1.jpeg">
+
+  <div class="card-content">
+
+    <h3>Veloura Cream</h3>
+
+    <p class="desc">
+      Luxury classic silhouette crafted for timeless feminine fashion.
+    </p>
+
+    <div class="info">
+      Size : S • M • L <br>
+      Material : Soft Satin Blend <br>
+      Color : Butter Cream, White, Navy
+    </div>
+
+    <div class="price">
+      Rp 349.000
+    </div>
+
+    <a href="#" class="detail-btn">
+      VIEW DETAIL
+    </a>
+
+  </div>
+
+</div>
+
+	<!-- CARD 11 -->
+	
+	<div class="card">
+
+  <img src="Foto-11.jpeg">
+
+  <div class="card-content">
+
+    <h3>Golden Fleur</h3>
+
+    <p class="desc">
+      Elegant soft yellow dress with luxurious feminine silhouette.
+    </p>
+
+    <div class="info">
+      Size : S • M • L <br>
+      Material : Premium Satin <br>
+      Color : Golden Butter
+    </div>
+
+    <div class="price">
+      Rp 389.000
+    </div>
+
+    <a href="#" class="detail-btn">
+      VIEW DETAIL
+    </a>
+
+  </div>
+
+</div>
+
+	<!-- CARD 12 -->
+	
+	<div class="card">
+
+  <img src="Foto-12.jpeg">
+
+  <div class="card-content">
+
+    <h3>Rosé Lumière</h3>
+
+    <p class="desc">
+      Soft pink luxury dress designed for elegant evening moments.
+    </p>
+
+    <div class="info">
+      Size : S • M • L <br>
+      Material : Silk Satin <br>
+      Color : Dusty Pink
+    </div>
+
+    <div class="price">
+      Rp 419.000
+    </div>
+
+    <a href="#" class="detail-btn">
+      VIEW DETAIL
+    </a>
+
+  </div>
+
+</div>
+
+	<!-- CARD 13 -->
+	
+	<div class="card">
+
+  <img src="Foto-13.jpeg">
+
+  <div class="card-content">
+
+    <h3>Noir Essence</h3>
+
+    <p class="desc">
+      Bold elegant black gown inspired by timeless luxury fashion.
+    </p>
+
+    <div class="info">
+      Size : S • M • L <br>
+      Material : Velvet Satin <br>
+      Color : Midnight Black
+    </div>
+
+    <div class="price">
+      Rp 439.000
+    </div>
+
+    <a href="#" class="detail-btn">
+      VIEW DETAIL
+    </a>
+
+  </div>
+
+</div>
+
+	<!-- CARD 14 -->
+	
+	<div class="card">
+
+  <img src="Foto-14.jpeg">
+
+  <div class="card-content">
+
+    <h3>Luné Blanche</h3>
+
+    <p class="desc">
+      Soft floral maxi dress with graceful modern feminine touch.
+    </p>
+
+    <div class="info">
+      Size : S • M • L <br>
+      Material : Premium Chiffon <br>
+      Color : Floral Ivory
+    </div>
+
+    <div class="price">
+      Rp 399.000
+    </div>
+
+    <a href="#" class="detail-btn">
+      VIEW DETAIL
+    </a>
+
+  </div>
+
+</div>
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer>
+
+    <h2>
+      Lunaris Wear
+    </h2>
+
+    <p>
+      Modern luxury fashion for elegant women.
+    </p>
+
+  </footer>
+
+</body>
+</html>
